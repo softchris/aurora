@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Aurora-7</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Title -->
+  <div id="titleScreen" class="screen active">
+    <div class="title-content">
+      <div class="station-icon">⬡</div>
+      <h1 class="game-title">AURORA-7</h1>
+      <p class="subtitle">POWER RESTORATION PROTOCOL</p>
+      <p class="story-text">Station dark. Systems failing.<br>Align energy crystals to restore power.</p>
+      <button id="btnStart" class="holo-btn primary"><span class="btn-glow"></span><span class="btn-text">BEGIN REPAIRS</span></button>
+      <button id="btnMute" class="holo-btn small mute-btn"><span class="btn-text">🔊</span></button>
+    </div>
+  </div>
+
+  <!-- Station Map — Ship IS the level selector -->
+  <div id="levelSelect" class="screen">
+    <div class="screen-header">
+      <button id="btnBackTitle" class="holo-btn small"><span class="btn-text">◂</span></button>
+      <h2 class="screen-title">AURORA-7</h2>
+      <div class="power-counter"><span id="powerCount">0</span>/12</div>
+    </div>
+    <canvas id="shipCanvas"></canvas>
+  </div>
+
+  <!-- Story / Level Briefing Modal -->
+  <div id="storyModal" class="modal">
+    <div class="modal-content story-content">
+      <div id="storyIcon" class="story-icon"></div>
+      <h2 id="storyTitle" class="modal-title"></h2>
+      <p id="storyText" class="story-body"></p>
+      <div id="storyObj" class="story-obj"></div>
+      <button id="btnStoryGo" class="holo-btn primary"><span class="btn-glow"></span><span class="btn-text">BEGIN</span></button>
+    </div>
+  </div>
+
+  <!-- Game HUD -->
+  <div id="gameHud" class="screen">
+    <div class="hud-top">
+      <button id="btnBackSystems" class="holo-btn small"><span class="btn-text">◂</span></button>
+      <div class="hud-center">
+        <span id="hudSystem" class="hud-system"></span>
+      </div>
+      <button id="btnRestart" class="holo-btn small"><span class="btn-text">↻</span></button>
+    </div>
+    <div class="hud-stats-row">
+      <div class="stat-box"><span class="stat-label">SCORE</span><span id="hudScore" class="stat-value">0</span></div>
+      <div class="stat-box objective-box"><span id="objectiveText" class="stat-label obj-label">OBJECTIVE</span><div class="obj-bar"><div id="objFill" class="obj-fill"></div></div></div>
+      <div class="stat-box"><span class="stat-label">MOVES</span><span id="hudMoves" class="stat-value">25</span></div>
+    </div>
+    <div id="comboPopup" class="combo-popup hidden"></div>
+  </div>
+
+  <!-- Level Complete -->
+  <div id="levelComplete" class="modal">
+    <div class="modal-content">
+      <div class="system-online-icon">⚡</div>
+      <h2 class="modal-title" id="completeTitle">SYSTEM ONLINE</h2>
+      <div id="starRating" class="star-rating"><span class="star">✦</span><span class="star">✦</span><span class="star">✦</span></div>
+      <p id="completionStats" class="completion-stats"></p>
+      <div class="modal-buttons">
+        <button id="btnNextLevel" class="holo-btn primary"><span class="btn-glow"></span><span class="btn-text">NEXT SYSTEM</span></button>
+        <button id="btnReplay" class="holo-btn small"><span class="btn-text">↻ REPLAY</span></button>
+        <button id="btnToSystems" class="holo-btn small"><span class="btn-text">◂ MAP</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Failed -->
+  <div id="levelFailed" class="modal">
+    <div class="modal-content">
+      <div class="system-offline-icon">✕</div>
+      <h2 class="modal-title fail-title">SYSTEM OFFLINE</h2>
+      <p class="fail-text">Insufficient energy.<br>Recalibrate and try again.</p>
+      <div class="modal-buttons">
+        <button id="btnRetry" class="holo-btn primary"><span class="btn-glow"></span><span class="btn-text">RETRY</span></button>
+        <button id="btnFailMap" class="holo-btn small"><span class="btn-text">◂ MAP</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Complete -->
+  <div id="gameComplete" class="modal">
+    <div class="modal-content">
+      <h2 class="modal-title">✦ AURORA-7 ONLINE ✦</h2>
+      <p class="completion-message">All systems restored.<br>The station hums with life.</p>
+      <div id="finalStars" class="final-stars"></div>
+      <button id="btnCredits" class="holo-btn primary"><span class="btn-glow"></span><span class="btn-text">RETURN TO BRIDGE</span></button>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
